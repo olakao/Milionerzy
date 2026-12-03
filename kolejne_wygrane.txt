@@ -1,12 +1,12 @@
-1. 0,(9) = 1
-2. e = 2.71828182845904523536
-3. π = 3.14159265358979323846264338327950
-4. kwadratura koła
-5. 5teczka ze wstępu
-6. szatan się tobą interesuje
-7. kosa
-8. nieskończenie wiele !
-9. dużo pieniędzy
-10. 10 lat w łagrze
-11. prawie milion
-12. GRATULACJE WYGRAŁEŚ MILION YOU ARE AWESOME!!!!!!!!!!!
+1000
+2000
+5000
+10 000
+15 000
+25 000
+50 000
+75 000
+125 000
+250 000
+500 000
+1 000 000

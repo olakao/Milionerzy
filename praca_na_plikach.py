@@ -1,24 +1,39 @@
-def wczytajPytania():
+def wczytaj_pytania():
     # wczytuje pytania i odpowiedzi z pliku
-    with open('Pytania_o_milion.txt', encoding='utf-8') as pyt:
-        ques_answ = pyt.readlines()
-        for i in range(0, len(ques_answ)-1): 
-            ques_answ[i] = ques_answ[i][:-1]
-    return ques_answ
+    with open('pytania.txt', encoding='utf-8') as pyt:
+        return [linia.strip() for linia in pyt]
 
-def wczytajWygrane():
+def wczytaj_wygrane():
     # wczytuje kolejne wygrane z pliku
-    with open('kolejne_wygrane.txt', encoding='utf-8') as wygrane:
-        wygrane = wygrane.readlines()
-        return wygrane
+    with open('kolejne_wygrane.txt', encoding='utf-8') as f:
+        return [linia.strip() for linia in f]
 
-def dodajPytanie():
+def dodaj_pytanie():
     # dodaje pytanie do pliku
-    with open('Pytania_o_milion.txt', 'a', encoding='utf-8') as pyt:
-        pytanie = "\n" + input("Podaj treść pytania: ") + "\n"
-        a = "a) " + input("Podaj odpowiedź a): ") + "\n"
-        b = "b) " + input("Podaj odpowiedź b): ") + "\n"
-        c = "c) " + input("Podaj odpowiedź c): ") + "\n"
-        d = "d) " + input("Podaj odpowiedź d): ") + "\n"
-        prawidłowa = input("Podaj która odpowiedź jest poprawna a, b, c czy d: ") + ")"
-        pyt.write(f"{pytanie}{a}{b}{c}{d}{prawidłowa}")
+    with open('pytania.txt', 'a', encoding='utf-8') as pyt:
+        pytanie = input("Podaj treść pytania: ")
+
+        odpowiedzi = {}
+        for litera in ("a", "b", "c", "d"):
+            while True:
+                odp = input(f"Podaj odpowiedź {litera}): ").strip()
+                if odp == "":
+                    print("Odpowiedź nie może być pusta.")
+                elif odp in odpowiedzi.values():
+                    print("Odpowiedź nie może się powtarzać.")
+                else:
+                    odpowiedzi[litera] = odp
+                    break
+
+        while True:
+            prawidlowa = input("Podaj poprawną odpowiedź (a/b/c/d): ").lower()
+            if prawidlowa in ("a", "b", "c", "d"):
+                break
+            print("Niepoprawny wybór.")
+
+        pyt.write(f"\n{pytanie}\n")
+
+        for litera, odp in odpowiedzi.items():
+            pyt.write(f"{litera}) {odp}\n")
+
+        pyt.write(f"{prawidlowa})")
