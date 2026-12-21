@@ -1,6 +1,4 @@
 import random, kola_ratunkowe, praca_na_plikach
-from ftplib import print_line
-
 from format import *
 
 def graj():
@@ -12,13 +10,14 @@ def graj():
     wygrane = praca_na_plikach.wczytaj_wygrane()    # lista kolejnych wygranych z pliku
 
     rand_pytanie = []
-    for i in range (int(len(pyt_odp)/6)):
+    for i in range (len(pyt_odp) // 6):
         rand_pytanie.append(i)
     random.shuffle(rand_pytanie)
+
     koła = ["50 na 50", "Pytanie do randomowej publiczności", "Pytanie do przyjaciela"]
 
-    def zadaj_pyt(nr_pyt):
-        pytanie: int = rand_pytanie[nr_pyt] * 6
+    def zadaj_pyt(nr_pyt: int):
+        pytanie = rand_pytanie[nr_pyt] * 6
         print()
         print(bold + pyt_odp[pytanie] + end)
         for j in range(pytanie + 1, pytanie + 5):
@@ -46,7 +45,7 @@ def graj():
                         del koła[nr_koła]
                         break
 
-                    except ValueError, IndexError:
+                    except (ValueError, IndexError):
                         print("Przykro mi, nie ma takiego koła. Spróbuj ponownie.")
 
         while True:
