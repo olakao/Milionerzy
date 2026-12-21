@@ -6,22 +6,22 @@ def graj():
     print(underline + blue + 'Witaj w zabawie ' + bold + 'Milionerzy' + end)
     print(italics + 'Jesteś gotów?' + end)
 
-    pyt_odp = praca_na_plikach.wczytaj_pytania()    # lista pytań i odpowiedzi z pliku
+    lista_pyt_odp = praca_na_plikach.wczytaj_pytania()    # lista pytań i odpowiedzi z pliku
     wygrane = praca_na_plikach.wczytaj_wygrane()    # lista kolejnych wygranych z pliku
 
-    rand_pytanie = []
-    for i in range (len(pyt_odp) // 6):
-        rand_pytanie.append(i)
-    random.shuffle(rand_pytanie)
+    lista_rand_nr_pyt = []
+    for i in range (len(lista_pyt_odp) // 6):
+        lista_rand_nr_pyt.append(i)
+    random.shuffle(lista_rand_nr_pyt)
 
     koła = ["50 na 50", "Pytanie do randomowej publiczności", "Pytanie do przyjaciela"]
 
-    def zadaj_pyt(nr_pyt: int):
-        pytanie = rand_pytanie[nr_pyt] * 6
+    def zadaj_pyt(nr_pyt: int) -> bool:
+        pytanie = lista_rand_nr_pyt[nr_pyt] * 6
         print()
-        print(bold + pyt_odp[pytanie] + end)
+        print(bold + lista_pyt_odp[pytanie] + end)
         for j in range(pytanie + 1, pytanie + 5):
-            print(pyt_odp[j])
+            print(lista_pyt_odp[j])
         
         if koła:
             koło = input("   Czy chcesz skorzystać z koła ratunkowego? T/N: ").upper()
@@ -36,11 +36,11 @@ def graj():
 
                         match koła[nr_koła]:
                             case "50 na 50":
-                                kola_ratunkowe.pol_na_pol(nr_pyt, pyt_odp, rand_pytanie)
+                                kola_ratunkowe.pol_na_pol(nr_pyt, lista_pyt_odp, lista_rand_nr_pyt)
                             case "Pytanie do randomowej publiczności":
                                 kola_ratunkowe.publiczność()
                             case "Pytanie do przyjaciela":
-                                kola_ratunkowe.przyjaciel(nr_pyt, pyt_odp, rand_pytanie)
+                                kola_ratunkowe.przyjaciel(nr_pyt, lista_pyt_odp, lista_rand_nr_pyt)
 
                         del koła[nr_koła]
                         break
@@ -54,7 +54,7 @@ def graj():
                 break
             print("Nie ma takiej odpowiedzi, spróbuj jeszcze raz.")
 
-        prawidłowa = pyt_odp[pytanie+5][:1]
+        prawidłowa = lista_pyt_odp[pytanie+5][:1]
 
         if odpowiedź == prawidłowa:
             print(green + "Super! Twoja aktualna wygrana to " + wygrane[nr_pyt] + " zł" + end)
@@ -64,7 +64,7 @@ def graj():
             return False
 
     for i in range(12):
-        if i >= len(rand_pytanie):
+        if i >= len(lista_rand_nr_pyt):
             print("Przepraszamy, pytania w pliku się skończyły, musimy przedwcześnie skończyć grę. Możesz użyć opcji dodaj pytanie do pliku.")
             break
 
