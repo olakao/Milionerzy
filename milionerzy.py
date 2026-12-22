@@ -28,7 +28,7 @@ def graj():
             if koło == "T":
                 print("   Oto dostępne koła:")
                 for j in range(len(koła)):
-                    print("     ", j + 1, koła[j])
+                    print(f"     {j + 1}. {koła[j]}")
 
                 while True:
                     try:
