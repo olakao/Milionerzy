@@ -24,18 +24,22 @@ def publiczność():
 def przyjaciel(nr_pyt: int, lista_pyt_odp: list[str], lista_rand_nr_pyt: list[int]) -> None:
     # koło ratunkowe Pytanie do przyjaciela, 3 stopnie zaawansowania przyjaciela
     lista = ["a","b","c","d"]
-    prawidłowa = lista_pyt_odp[5 + lista_rand_nr_pyt[nr_pyt] * 6][:1]
-    lista.append(prawidłowa)
+
+    poprawna = lista_pyt_odp[(lista_rand_nr_pyt[nr_pyt] * 6) + 5][:1]
+
     typ_przyjaciela = random.randint(1,3)
-    if typ_przyjaciela == 1:
-        print("Twojemu miłemu przyjacielowi wydaje się że odpowiedź to:", end=" ")
-    if typ_przyjaciela == 2:
-        print("Twój inteligentny przyjaciel wykonbinował, że odpowiedź to:", end=" ")
-    if typ_przyjaciela == 3:
-        print("Twój obeznany w temacie przyjaciel twierdzi, że odpowiedź to:", end=" ")
-    if typ_przyjaciela == 2:
-        lista.extend(prawidłowa * 10)
-    if typ_przyjaciela == 3:
-        lista.extend(prawidłowa * 20)
+
+    match typ_przyjaciela:
+        case 1:
+            print("Twojemu miłemu przyjacielowi wydaje się że odpowiedź to:", end=" ")
+            lista.append(poprawna)
+        case 2:
+            print("Twój inteligentny przyjaciel wykombinował, że odpowiedź to:", end=" ")
+            lista.extend(poprawna * 10)
+        case 3:
+            print("Twój obeznany w temacie przyjaciel twierdzi, że odpowiedź to:", end=" ")
+            lista.extend(poprawna * 20)
+
     random.shuffle(lista)
+
     print(lista[1])
