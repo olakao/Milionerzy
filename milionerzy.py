@@ -7,7 +7,7 @@ def graj():
     print(italics + 'Jesteś gotów?' + end)
 
     lista_pyt_odp = praca_na_plikach.wczytaj_pytania()    # lista pytań i odpowiedzi z pliku
-    wygrane = praca_na_plikach.wczytaj_wygrane()    # lista kolejnych wygranych z pliku
+    wygrane = praca_na_plikach.wczytaj_wygrane()          # lista kolejnych wygranych z pliku
 
     lista_rand_nr_pyt = []
     for i in range (len(lista_pyt_odp) // 6):
